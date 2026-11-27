@@ -1,11 +1,11 @@
-# 会话删除插件 v2.1.2（@local/dsh-session-delete-v5）
+# 会话删除插件 v2.1.3（@local/dsh-session-delete-v5）
 
 在会话右侧"…"菜单里加一个红色"删除会话"，删除前弹窗预览、可勾选删什么、可先备份。删除范围从"只有会话日志"扩展到会话产生的全部文件。
 
 ## 安装
 
 ```powershell
-plugin_manager install_bundle target=file:<解压或就地路径>/dsh-session-delete-2.1.2.tgz
+plugin_manager install_bundle target=file:<解压或就地路径>/dsh-session-delete-2.1.3.tgz
 ```
 
 安装后无需重启——宿主行与客户端插槽（菜单项 / 对话框 / 设置页）会立即生效。若之前装过 v4 或更早版本，先 `plugin_manager remove_bundle @local/dsh-session-delete-v4`（或对应包名），再装 v5，避免两个版本同时注册 `sessionDelete` 服务。
@@ -83,6 +83,11 @@ sessionsRoot: ''
 - **点击后菜单正确关闭**：菜单行拿到的 `useMenuOpenState()` 返回的是 `[state, setOpen]` 元组，不是带方法的对象；旧代码找 `setOpen` 方法自然找不到，菜单就一直浮着。现在统一取出 `setOpen` 并调用 `setOpen(false)`（同时兼容裸函数/对象形态）。
 - **对话框永远在最上层**：`.sd-modal-backdrop` 的 `z-index` 从 `60` 提到 `2147482000`，不再被菜单层压住。
 
+
+## 2.1.3 变更
+
+- 只改发布形态，插件行为与 2.1.2 相同：`package.json` 去掉了 `private`，补上 `description` / `license` / `repository` / `keywords`，仓库增加 `screenshots.json`（市场卡片图）与 `docs/icon-180.png`（位图图标）。
+- 从这一版起可以从 [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) 市场清单里找到本插件，`tarball:` 指向本仓库 Release 的 `dsh-session-delete-2.1.3.tgz`。
 
 ## 离线验证
 

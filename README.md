@@ -51,13 +51,13 @@ DSH 内置的「归档会话」只是把会话藏起来（日志、投影缓存�
 从 [Releases](https://github.com/biezhixiwodainiwanzhangba/dsh-session-delete/releases) 下 `dsh-session-delete-<version>.tgz`，然后在 DSH 里：
 
 ```text
-plugin_manager install_bundle target=file:<路径>/dsh-session-delete-2.1.2.tgz
+plugin_manager install_bundle target=file:<路径>/dsh-session-delete-2.1.3.tgz
 ```
 
 也可以在自己的 DSH 源码树里：
 
 ```powershell
-pnpm --dir <profile 目录> add file:<路径>/dsh-session-delete-2.1.2.tgz
+pnpm --dir <profile 目录> add file:<路径>/dsh-session-delete-2.1.3.tgz
 ```
 
 升级：先 `plugin_manager remove_bundle @local/dsh-session-delete-v5`，再装新的 tgz。**同一时间只能有一个版本注册 `sessionDelete` 服务**，否则启动会报 `service "sessionDelete" has been registered`。
