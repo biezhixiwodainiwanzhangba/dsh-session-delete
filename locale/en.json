@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Session Deep Delete",
+    "description": "Adds a Delete action to the session menu that backs up and then removes the session log, projection cache, attachments, temporary spill files and the files the session wrote."
+  }
+}

@@ -1,0 +1,15 @@
+- insert:
+    - id: session-delete-v5
+      name: '@local/dsh-session-delete-v5'
+      config:
+        backup:
+          enabled: false
+          keys: []
+          destination: ''
+        delete:
+          session: true
+          cache: true
+          attachments: true
+          spill: true
+          artifacts: true
+        sessionsRoot: ''
